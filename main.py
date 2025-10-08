@@ -26,14 +26,20 @@ def take_command():
             if 'alexis' in command:
                 command = command.replace('alexa', '')
                 print(command)
+                return command
     except:
         pass
-    return command
+        return None
 
 
 def run_alexa():
     command = take_command()
     print(command)
+
+    if command is None:
+        talk('I didn’t catch that. Please say the command again.')
+        return
+
     if 'play' in command:
         song = command.replace('play', '')
         talk('playing ' + song)
